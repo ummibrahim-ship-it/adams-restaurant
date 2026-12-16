@@ -59,7 +59,7 @@
         return;
       }
       status.className = 'form-status ok';
-      status.textContent = 'Thank you, ' + form.elements.name.value.trim().split(' ')[0] + '! This is a concept website, so no booking was sent. On a real restaurant site, your request would arrive instantly by email or WhatsApp.';
+      status.textContent = 'Thank you, ' + form.elements.name.value.trim().split(' ')[0] + '! This is a design sample, so no booking was sent. On a live site, your request would arrive instantly by email or WhatsApp.';
       form.reset();
     });
   }
