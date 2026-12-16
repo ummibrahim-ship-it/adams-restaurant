@@ -18,8 +18,39 @@ async function walk(d) { const o = []; for (const e of await readdir(d, { withFi
 await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 await cp(SITE, DIST, { recursive: true });
-const v = createHash('md5').update(await readFile(path.join(SITE, 'css/styles.css'))).update(await readFile(path.join(SITE, 'js/main.js'))).digest('hex').slice(0, 8);
-const html = (await readFile(path.join(SITE, 'index.html'), 'utf8')).replaceAll('{{v}}', v).replaceAll('{{url}}', URL);
+const v = createHash('md5').update(await readFile(path.join(SITE, 'css/styles.css'))).update(await readFile(path.join(SITE, 'js/main.js'))).update(await readFile(path.join(ROOT, 'data/menu.json'))).digest('hex').slice(0, 8);
+// Menu: rendered from data/menu.json (edit prices and dishes there)
+const menu = JSON.parse(await readFile(path.join(ROOT, 'data/menu.json'), 'utf8'));
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ksh = (n) => 'KSh ' + n.toLocaleString('en-US');
+const tagClass = { Veg: ' tag--veg', Popular: ' tag--hot', New: ' tag--new' };
+const ids = new Set();
+const menuTabs = menu.categories.map((c, i) =>
+  `      <button role="tab" id="t-${c.id}" aria-controls="p-${c.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(c.name)}</button>`).join('\n');
+const menuPanels = menu.categories.map((c) => `      <div class="panel" role="tabpanel" id="p-${c.id}" aria-labelledby="t-${c.id}">
+        <h3 class="panel__title">${esc(c.name)}</h3>
+        <ul class="items">
+${c.items.map((it) => {
+  if (ids.has(it.id)) throw new Error('Duplicate menu id: ' + it.id);
+  ids.add(it.id);
+  return `          <li class="item" data-item="${esc(it.id)}" data-name="${esc(it.name)}" data-price="${it.price}" data-img="${esc(it.img)}">
+            <div class="item__img"><img src="/img/food/${esc(it.img)}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span class="item__qty" data-qty hidden></span></div>
+            <div class="item__body">
+              <h4>${esc(it.name)}${it.tag ? ` <em class="tag${tagClass[it.tag] || ''}">${esc(it.tag)}</em>` : ''}</h4>
+              <p>${esc(it.desc)}</p>
+              <div class="item__foot"><span class="item__price">${ksh(it.price)}</span><button class="add" type="button" data-add="${esc(it.id)}">Add<span class="sr"> ${esc(it.name)} to order</span></button></div>
+            </div>
+          </li>`;
+}).join('\n')}
+        </ul>
+      </div>`).join('\n');
+const deliveryOptions = menu.delivery.areas.map((a) =>
+  `            <option value="${esc(a.name)}" data-fee="${a.fee}">${esc(a.name)} · ${ksh(a.fee)}</option>`).join('\n');
+
+const html = (await readFile(path.join(SITE, 'index.html'), 'utf8'))
+  .replace('{{menu_tabs}}', menuTabs).replace('{{menu_panels}}', menuPanels).replace('{{delivery_options}}', deliveryOptions)
+  .replaceAll('{{v}}', v).replaceAll('{{url}}', URL);
+for (const m of html.matchAll(/data-add="([^"]+)"/g)) if (!ids.has(m[1])) throw new Error('Button adds unknown menu id: ' + m[1]);
 await writeFile(path.join(DIST, 'index.html'), html);
 await writeFile(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow:\n');
 

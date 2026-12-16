@@ -1,0 +1,61 @@
+{
+  "_comment": "Edit the menu here, then run: npm run deploy.  price = KSh.  img = a file name in site/img/food/ (without .webp).  tag = Popular / Spicy / Veg / New (optional).",
+  "categories": [
+    { "id": "grill", "name": "Nyama choma & grill", "items": [
+      { "id": "nyama-platter", "name": "Nyama Choma Platter", "desc": "Charcoal-roasted goat, ugali, kachumbari and greens. Serves 2.", "price": 2400, "img": "nyama-choma", "tag": "Popular" },
+      { "id": "beef-choma", "name": "Beef Choma ½ kg", "desc": "Slow-roasted beef with pili pili and lemon.", "price": 1100, "img": "beef-choma" },
+      { "id": "grilled-chicken", "name": "Half Grilled Chicken", "desc": "Lemon-garlic marinade, served with masala fries.", "price": 1200, "img": "chicken" },
+      { "id": "mixed-grill", "name": "Mixed Grill for Four", "desc": "Goat, chicken, mishkaki and mutura with all the sides.", "price": 4800, "img": "mixed-grill", "tag": "New" }
+    ]},
+    { "id": "shawarma", "name": "Shawarma & burgers", "items": [
+      { "id": "chicken-shawarma", "name": "Chicken Shawarma", "desc": "Garlic sauce, pickles and fries rolled in warm pita.", "price": 650, "img": "shawarma", "tag": "Popular" },
+      { "id": "beef-shawarma", "name": "Beef Shawarma Wrap", "desc": "Spiced beef, tahini, tomato and onion.", "price": 750, "img": "wrap" },
+      { "id": "classic-burger", "name": "Adams Classic Burger", "desc": "Beef patty, cheddar, tomato, house sauce and fries.", "price": 900, "img": "burger", "tag": "Popular" },
+      { "id": "smokie-pasua", "name": "Smokie Pasua", "desc": "Grilled smokie in a soft bun with kachumbari.", "price": 250, "img": "smokie" },
+      { "id": "club-sandwich", "name": "Chicken Club Sandwich", "desc": "Grilled chicken, egg, lettuce and tomato, toasted.", "price": 750, "img": "sandwich" }
+    ]},
+    { "id": "pizza", "name": "Pizza", "items": [
+      { "id": "margherita", "name": "Margherita", "desc": "Tomato, mozzarella and fresh basil.", "price": 1100, "img": "pizza", "tag": "Veg" },
+      { "id": "bbq-chicken-pizza", "name": "BBQ Chicken Pizza", "desc": "Smoky chicken, red onion, peppers and BBQ sauce.", "price": 1400, "img": "pizza", "tag": "Popular" },
+      { "id": "pili-beef-pizza", "name": "Pili Pili Beef Pizza", "desc": "Spicy minced beef, onion and green chilli.", "price": 1350, "img": "pizza", "tag": "Spicy" },
+      { "id": "garlic-flatbread", "name": "Garlic Flatbread", "desc": "Butter, garlic and herbs, straight from the oven.", "price": 450, "img": "flatbread" }
+    ]},
+    { "id": "kitchen", "name": "Mains & sides", "items": [
+      { "id": "fish-curry", "name": "Coastal Fish Curry", "desc": "Tilapia in coconut, tamarind and turmeric with pilau rice.", "price": 1650, "img": "curry" },
+      { "id": "beef-pilau", "name": "Beef Pilau", "desc": "Fragrant spiced rice with tender beef and kachumbari.", "price": 950, "img": "pilau" },
+      { "id": "beef-stew", "name": "Beef Stew & Chapati", "desc": "Rich slow-cooked stew with two soft chapatis.", "price": 900, "img": "stew" },
+      { "id": "masala-chips", "name": "Masala Chips", "desc": "Crispy fries tossed in a spicy tomato masala.", "price": 350, "img": "chips", "tag": "Popular" },
+      { "id": "samosas", "name": "Beef Samosas (3)", "desc": "Crisp pastry, spiced minced beef, tamarind dip.", "price": 450, "img": "samosa" },
+      { "id": "kachumbari", "name": "Kachumbari Salad", "desc": "Tomato, red onion, coriander, avocado and lime.", "price": 350, "img": "salad", "tag": "Veg" }
+    ]},
+    { "id": "juices", "name": "Fresh juices", "items": [
+      { "id": "passion-juice", "name": "Passion Juice", "desc": "Fresh passion fruit, squeezed to order.", "price": 300, "img": "passion", "tag": "Popular" },
+      { "id": "mango-juice", "name": "Mango Juice", "desc": "Ripe Kenyan mangoes, thick and cold.", "price": 300, "img": "mango" },
+      { "id": "watermelon-juice", "name": "Watermelon Juice", "desc": "Light, sweet and refreshing.", "price": 250, "img": "watermelon" },
+      { "id": "pineapple-mint", "name": "Pineapple & Mint", "desc": "Fresh pineapple blended with mint leaves.", "price": 300, "img": "pineapple" },
+      { "id": "avocado-shake", "name": "Avocado Shake", "desc": "Creamy avocado, milk and a little honey.", "price": 400, "img": "avocado" },
+      { "id": "orange-juice", "name": "Fresh Orange", "desc": "Freshly squeezed oranges.", "price": 300, "img": "orange" },
+      { "id": "dawa", "name": "Dawa Mocktail", "desc": "Lime, honey, ginger and crushed ice.", "price": 400, "img": "lemon" },
+      { "id": "milkshake", "name": "Vanilla Milkshake", "desc": "Thick vanilla shake with cream.", "price": 450, "img": "milkshake" }
+    ]},
+    { "id": "sweets", "name": "Tea, coffee & sweets", "items": [
+      { "id": "chai", "name": "Kenyan Chai", "desc": "Spiced milk tea, the way it should be.", "price": 200, "img": "chai" },
+      { "id": "coffee", "name": "Kenyan Coffee", "desc": "Freshly brewed Kenyan AA beans.", "price": 250, "img": "coffee" },
+      { "id": "mandazi", "name": "Mandazi & Honey (3)", "desc": "Warm coconut mandazi with wild honey.", "price": 300, "img": "mandazi" },
+      { "id": "ice-cream", "name": "Soft-serve Ice Cream", "desc": "Vanilla cone with chocolate sauce.", "price": 300, "img": "ice-cream" },
+      { "id": "cake", "name": "Strawberry Cake Slice", "desc": "Sponge, fresh cream and strawberries.", "price": 450, "img": "cake" }
+    ]}
+  ],
+  "delivery": {
+    "areas": [
+      { "name": "Parklands", "fee": 100 },
+      { "name": "Westlands", "fee": 150 },
+      { "name": "Highridge", "fee": 150 },
+      { "name": "Ngara", "fee": 200 },
+      { "name": "Spring Valley", "fee": 250 },
+      { "name": "Kileleshwa", "fee": 250 },
+      { "name": "Lavington", "fee": 300 },
+      { "name": "Nairobi CBD", "fee": 250 }
+    ]
+  }
+}

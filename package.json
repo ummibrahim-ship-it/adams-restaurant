@@ -6,7 +6,8 @@
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "images": "node scripts/og.cjs"
+    "images": "node scripts/og.cjs",
+    "food": "node scripts/food-images.cjs"
   },
   "devDependencies": {
     "@fontsource/dm-sans": "^5.3.1",

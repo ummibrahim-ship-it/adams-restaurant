@@ -35,6 +35,9 @@
     <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M8 40C8 18 22 8 42 8c0 20-10 34-32 32z"/><path d="M8 40L30 18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l4-7h5l4 7M9.5 10L8 7H6M14.5 10l-2 7h-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></symbol>
   </defs>
 </svg>
@@ -51,13 +54,20 @@
       <span class="logo__mark" aria-hidden="true">A</span>
       <span class="logo__text">Adams<small>Restaurant · Parklands</small></span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu-btn><span aria-hidden="true"></span><span class="sr">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Main" data-nav>
-      <a href="#story">Our story</a>
       <a href="#menu">Menu</a>
+      <a href="#order">Order online</a>
       <a href="#visit">Visit</a>
-      <a class="btn btn--sm" href="#book">Book a table</a>
+      <a class="btn btn--sm btn--ghost" href="#book">Book a table</a>
     </nav>
+    <div class="header__actions">
+      <a class="cart-btn" href="#order" data-cart-btn aria-label="Your order: 0 items">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-btn__label">Order</span>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu-btn><span aria-hidden="true"></span><span class="sr">Menu</span></button>
+    </div>
   </div>
 </header>
 
@@ -71,18 +81,19 @@
       <h1 id="hero-title">Fire, flavour <em>&amp; family</em> tables.</h1>
       <p class="lead">Slow-roasted nyama choma, coastal curries and fresh chapati off the pan, served in a warm dining room made for long evenings with the people you love.</p>
       <div class="btn-row">
-        <a class="btn" href="#book">Book a table</a>
-        <a class="btn btn--ghost" href="#menu">View the menu</a>
+        <a class="btn" href="#menu">Order now</a>
+        <a class="btn btn--ghost" href="#book">Book a table</a>
       </div>
       <ul class="hero__facts" aria-label="Quick facts">
-        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Open daily · 11am – 11pm</li>
+        <li data-open-status><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Open daily · 11am – 11pm</span></li>
+        <li><svg aria-hidden="true"><use href="#i-bike"/></svg>Delivery in 35–45 min</li>
         <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Parklands, Nairobi</li>
       </ul>
     </div>
     <div class="hero__art reveal" aria-hidden="true">
       <div class="plate">
         <div class="plate__ring"></div>
-        <svg class="plate__icon"><use href="#i-grill"/></svg>
+        <img class="plate__food" src="/img/food/nyama-choma-lg.webp" width="256" height="256" alt="">
         <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
       </div>
       <div class="special">
@@ -90,7 +101,10 @@
         <p class="special__name">Nyama Choma Platter</p>
         <p class="special__price">KSh 2,400 · serves 2</p>
       </div>
-      <p class="ring-text"><span>Grilled over charcoal · Every evening · </span></p>
+      <img class="float-food f1" src="/img/food/burger-lg.webp" width="256" height="256" alt="">
+      <img class="float-food f2" src="/img/food/pizza-lg.webp" width="256" height="256" alt="">
+      <img class="float-food f3" src="/img/food/passion-lg.webp" width="256" height="256" alt="">
+      <img class="float-food f4" src="/img/food/shawarma-lg.webp" width="256" height="256" alt="">
     </div>
   </div>
 </section>
@@ -123,22 +137,22 @@
     </div>
     <div class="dishes">
       <article class="dish reveal">
-        <svg class="dish__icon" aria-hidden="true"><use href="#i-grill"/></svg>
+        <img class="dish__img" src="/img/food/nyama-choma.webp" width="160" height="160" alt="" loading="lazy">
         <h3>Nyama Choma Platter</h3>
         <p>Charcoal-roasted goat, kachumbari, ugali and pili pili. Built for sharing.</p>
-        <p class="price">KSh 2,400</p>
+        <div class="dish__foot"><p class="price">KSh 2,400</p><button class="add" type="button" data-add="nyama-platter">Add<span class="sr"> Nyama Choma Platter to order</span></button></div>
       </article>
       <article class="dish reveal" style="--d:.08s">
-        <svg class="dish__icon" aria-hidden="true"><use href="#i-fish"/></svg>
-        <h3>Coastal Fish Curry</h3>
-        <p>Whole tilapia simmered in coconut, tamarind and turmeric, with pilau rice.</p>
-        <p class="price">KSh 1,650</p>
+        <img class="dish__img" src="/img/food/shawarma.webp" width="160" height="160" alt="" loading="lazy">
+        <h3>Chicken Shawarma</h3>
+        <p>Our best-seller: garlic sauce, pickles and fries rolled in warm pita.</p>
+        <div class="dish__foot"><p class="price">KSh 650</p><button class="add" type="button" data-add="chicken-shawarma">Add<span class="sr"> Chicken Shawarma to order</span></button></div>
       </article>
       <article class="dish reveal" style="--d:.16s">
-        <svg class="dish__icon" aria-hidden="true"><use href="#i-bowl"/></svg>
-        <h3>Beef Pilau Pot</h3>
-        <p>Fragrant spiced rice with tender beef, served with kachumbari and chilli.</p>
-        <p class="price">KSh 950</p>
+        <img class="dish__img" src="/img/food/curry.webp" width="160" height="160" alt="" loading="lazy">
+        <h3>Coastal Fish Curry</h3>
+        <p>Tilapia simmered in coconut, tamarind and turmeric, with pilau rice.</p>
+        <div class="dish__foot"><p class="price">KSh 1,650</p><button class="add" type="button" data-add="fish-curry">Add<span class="sr"> Coastal Fish Curry to order</span></button></div>
       </article>
     </div>
   </div>
@@ -154,52 +168,90 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="Menu sections" data-tabs>
-      <button role="tab" id="t-starters" aria-controls="p-starters" aria-selected="true">Starters</button>
-      <button role="tab" id="t-grill" aria-controls="p-grill" aria-selected="false" tabindex="-1">From the grill</button>
-      <button role="tab" id="t-mains" aria-controls="p-mains" aria-selected="false" tabindex="-1">Mains</button>
-      <button role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="false" tabindex="-1">Drinks &amp; sweets</button>
+{{menu_tabs}}
     </div>
 
     <div class="panels">
-      <div class="panel" role="tabpanel" id="p-starters" aria-labelledby="t-starters">
-        <ul class="menu-list">
-          <li><div><h3>Beef Samosa Trio</h3><p>Crisp pastry, spiced minced beef, tamarind dip</p></div><span>450</span></li>
-          <li><div><h3>Bhajia Basket</h3><p>Potato fritters, chilli-lemon and coriander chutney</p></div><span>400</span></li>
-          <li><div><h3>Mutura Bites</h3><p>Grilled Kenyan sausage, kachumbari</p></div><span>550</span></li>
-          <li><div><h3>Mishkaki Skewers <em class="tag">Spicy</em></h3><p>Marinated beef skewers, pili pili sauce</p></div><span>650</span></li>
-          <li><div><h3>Garden Kachumbari <em class="tag tag--veg">Veg</em></h3><p>Tomato, red onion, coriander, avocado, lime</p></div><span>350</span></li>
-        </ul>
+{{menu_panels}}
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / CHECKOUT -->
+<section class="section section--alt" id="order" aria-labelledby="order-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Order online</p>
+      <h2 id="order-title">Your order</h2>
+      <p class="muted">Delivery around Parklands in 35–45 minutes, or pick up in about 20. Pay with <span class="nowrap">M-Pesa</span> or cash when your food arrives.</p>
+    </div>
+
+    <div class="checkout" data-checkout-wrap>
+      <div class="basket">
+        <div class="basket__head"><h3>Basket</h3><button class="link-btn" type="button" data-clear hidden>Clear</button></div>
+        <div class="basket__empty" data-empty>
+          <img src="/img/food/burger.webp" width="160" height="160" alt="" loading="lazy">
+          <p><strong>Your basket is empty.</strong><br>Add something tasty from the menu.</p>
+          <a class="btn btn--sm btn--ghost" href="#menu">Browse the menu</a>
+        </div>
+        <ul class="basket__list" data-basket aria-label="Items in your order"></ul>
+        <dl class="totals" data-totals hidden>
+          <div><dt>Subtotal</dt><dd data-subtotal>KSh 0</dd></div>
+          <div><dt>Delivery</dt><dd data-fee>KSh 0</dd></div>
+          <div class="totals__grand"><dt>Total</dt><dd data-total>KSh 0</dd></div>
+        </dl>
       </div>
-      <div class="panel" role="tabpanel" id="p-grill" aria-labelledby="t-grill">
-        <ul class="menu-list">
-          <li><div><h3>Nyama Choma Platter</h3><p>Goat, ugali, kachumbari, greens · serves 2</p></div><span>2,400</span></li>
-          <li><div><h3>Half Grilled Chicken</h3><p>Lemon-garlic marinade, masala fries</p></div><span>1,200</span></li>
-          <li><div><h3>Beef Short Ribs</h3><p>Slow-cooked then flame-finished, honey-chilli glaze</p></div><span>1,850</span></li>
-          <li><div><h3>Whole Grilled Tilapia</h3><p>Lake Victoria tilapia, garlic butter, ugali</p></div><span>1,500</span></li>
-          <li><div><h3>Mixed Grill for Four</h3><p>Goat, chicken, mishkaki, mutura, all the sides</p></div><span>4,800</span></li>
-        </ul>
-      </div>
-      <div class="panel" role="tabpanel" id="p-mains" aria-labelledby="t-mains">
-        <ul class="menu-list">
-          <li><div><h3>Coastal Fish Curry</h3><p>Coconut, tamarind, turmeric, pilau rice</p></div><span>1,650</span></li>
-          <li><div><h3>Beef Pilau Pot</h3><p>Spiced rice, tender beef, kachumbari</p></div><span>950</span></li>
-          <li><div><h3>Chicken Tikka Masala</h3><p>A Parklands favourite, with butter chapati</p></div><span>1,250</span></li>
-          <li><div><h3>Mukimo &amp; Beef Stew</h3><p>Mashed potato, peas, maize and greens, rich stew</p></div><span>900</span></li>
-          <li><div><h3>Vegetable Coconut Curry <em class="tag tag--veg">Veg</em></h3><p>Seasonal vegetables, coconut, rice or chapati</p></div><span>850</span></li>
-        </ul>
-      </div>
-      <div class="panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks">
-        <ul class="menu-list">
-          <li><div><h3>Fresh Passion Juice</h3><p>Squeezed to order</p></div><span>300</span></li>
-          <li><div><h3>Dawa Mocktail</h3><p>Lime, honey, ginger, crushed ice</p></div><span>400</span></li>
-          <li><div><h3>Kenyan Chai</h3><p>Spiced milk tea, the way it should be</p></div><span>200</span></li>
-          <li><div><h3>Mandazi &amp; Honey</h3><p>Warm coconut mandazi, wild honey</p></div><span>350</span></li>
-          <li><div><h3>Mango Sorbet</h3><p>Ripe mangoes, a little chilli salt</p></div><span>450</span></li>
-        </ul>
+
+      <form class="form checkout__form" novalidate data-checkout>
+        <fieldset class="field field--full choice">
+          <legend>How would you like it?</legend>
+          <label class="pill"><input type="radio" name="type" value="delivery" checked><span><svg aria-hidden="true"><use href="#i-bike"/></svg>Delivery</span></label>
+          <label class="pill"><input type="radio" name="type" value="pickup"><span><svg aria-hidden="true"><use href="#i-bag"/></svg>Pick-up</span></label>
+        </fieldset>
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
+        <div class="field" data-delivery-only><label for="c-area">Delivery area</label>
+          <select id="c-area" name="area" required>
+            <option value="">Choose your area…</option>
+{{delivery_options}}
+          </select>
+        </div>
+        <div class="field" data-delivery-only><label for="c-address">Building / landmark</label><input id="c-address" name="address" autocomplete="street-address" placeholder="e.g. Diamond Plaza, gate B"></div>
+        <p class="field--full pickup-note" data-pickup-only hidden>Pick up at Adams Restaurant, Parklands. Your order will be ready in about 20 minutes.</p>
+        <fieldset class="field field--full choice">
+          <legend>Payment</legend>
+          <label class="pill"><input type="radio" name="pay" value="M-Pesa" checked><span>M-Pesa</span></label>
+          <label class="pill"><input type="radio" name="pay" value="Cash"><span>Cash</span></label>
+          <label class="pill"><input type="radio" name="pay" value="Card"><span>Card</span></label>
+          <p class="hint">You pay when your food arrives. Nothing is charged now.</p>
+        </fieldset>
+        <div class="field field--full"><label for="c-note">Notes for the kitchen <span class="opt">(optional)</span></label><input id="c-note" name="note" placeholder="e.g. no onions, extra pili pili"></div>
+        <button class="btn btn--full" type="submit" data-place>Place order</button>
+        <p class="form-status" role="status" aria-live="polite" data-checkout-status></p>
+        <p class="hint field--full">Concept website: orders are <strong>not sent</strong> and nothing is charged.</p>
+      </form>
+
+      <div class="confirm" data-confirm hidden tabindex="-1">
+        <div class="confirm__icon"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <p class="kicker">Order <span data-order-no></span></p>
+        <h3 data-confirm-title>Asante! Your order is in.</h3>
+        <p class="muted" data-confirm-text></p>
+        <ol class="track" data-track>
+          <li class="is-done"><span></span>Order received</li>
+          <li><span></span>Preparing in the kitchen</li>
+          <li data-track-last><span></span>On the way</li>
+        </ol>
+        <ul class="confirm__items" data-confirm-items></ul>
+        <p class="confirm__total" data-confirm-total></p>
+        <p class="demo-note">This is a <strong>concept website</strong> by Pixel Protocol, so no order was sent and no payment was taken.</p>
+        <button class="btn btn--ghost" type="button" data-new-order>Start a new order</button>
       </div>
     </div>
   </div>
 </section>
+
+<a class="cart-bar" href="#order" data-cart-bar hidden><span class="cart-bar__count" data-bar-count>0</span><span>View order</span><strong data-bar-total>KSh 0</strong></a>
+<p class="sr" aria-live="polite" data-announce></p>
 
 <!-- VISIT -->
 <section class="section section--alt" id="visit" aria-labelledby="visit-title">
@@ -267,7 +319,7 @@
       <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true">A</span><span class="logo__text">Adams<small>Restaurant · Parklands</small></span></a>
       <p class="muted">Kenyan grill &amp; kitchen in Parklands, Nairobi.</p>
     </div>
-    <p class="credit">Concept website designed &amp; built by <a href="https://pixel-protocol.abdulrahmanalisalat.workers.dev" target="_blank" rel="noopener">Pixel Protocol</a>.<br>Adams Restaurant is not a real business.</p>
+    <p class="credit">Concept website designed &amp; built by <a href="https://pixel-protocol.abdulrahmanalisalat.workers.dev" target="_blank" rel="noopener">Pixel Protocol</a>.<br>Adams Restaurant is not a real business.<br><span class="credit__small">Food illustrations: Microsoft Fluent Emoji (MIT licence).</span></p>
   </div>
 </footer>
 
