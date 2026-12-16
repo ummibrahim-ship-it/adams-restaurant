@@ -2,3 +2,4 @@ node_modules/
 dist/
 .wrangler/
 worker/files.generated.js
+*.zip
