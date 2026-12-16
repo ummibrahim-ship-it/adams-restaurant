@@ -111,12 +111,15 @@
 
 <!-- STORY -->
 <section class="section" id="story" aria-labelledby="story-title">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="kicker">Our story</p>
-      <h2 id="story-title">A table where everyone is welcome.</h2>
+  <div class="wrap split split--story">
+    <div class="collage reveal" aria-hidden="true">
+      <div class="collage__main motion" data-parallax="0.05">{{photo:interior:640x780:}}</div>
+      <div class="collage__small motion motion--b" data-parallax="0.12">{{photo:feast:420x420:}}</div>
+      <span class="collage__badge" data-parallax="0.18">Est. in Parklands</span>
     </div>
     <div class="prose reveal">
+      <p class="kicker">Our story</p>
+      <h2 id="story-title">A table where everyone is welcome.</h2>
       <p>Adams began with a simple idea: bring the warmth of a Kenyan family kitchen to the heart of Parklands. Our grill is lit every afternoon, our spices are ground fresh, and our chapati is rolled by hand.</p>
       <p>From business lunches to birthday dinners, we cook food that tastes like home, with a little extra fire.</p>
       <ul class="stats" aria-label="What makes us different">
@@ -125,6 +128,17 @@
         <li><strong>Halal</strong><span>meat options</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- FIRE BAND (moving photo) -->
+<section class="fire-band" aria-labelledby="fire-title">
+  <div class="fire-band__media motion" data-parallax="0.12">{{photo_wide:fire}}</div>
+  <div class="wrap fire-band__inner">
+    <p class="kicker reveal">From our grill</p>
+    <h2 id="fire-title" class="reveal">Charcoal, fire <em>and patience.</em></h2>
+    <p class="reveal">Every nyama choma is slow-roasted over real charcoal, the way it should be.</p>
+    <a class="btn btn--primary reveal" href="#menu">See the menu</a>
   </div>
 </section>
 

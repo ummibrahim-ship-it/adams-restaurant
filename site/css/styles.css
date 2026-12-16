@@ -369,3 +369,48 @@ html:not(.js) .panel + .panel { margin-top: 2rem; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Moving photos ------------------------------------------------------------
+   Photos slowly zoom and drift, and float a little as you scroll
+   (data-parallax in index.html, handled in js/main.js). The hero plate turns
+   slowly like a serving turntable. All motion stops for "reduce motion". */
+.motion { overflow: hidden; }
+.motion img { width: 100%; height: 100%; object-fit: cover; animation: drift 22s ease-in-out infinite alternate; transform-origin: 60% 45%; }
+.motion--b img { transform-origin: 30% 60%; animation-duration: 26s; animation-delay: -7s; }
+@keyframes drift {
+  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1.18) translate3d(1.5%, -2%, 0); }
+}
+[data-parallax] { will-change: translate; }
+.plate__food { animation: turn 90s linear infinite; }
+.plate__ring { animation: turn 60s linear infinite reverse; }
+@keyframes turn { to { rotate: 360deg; } }
+
+/* Story collage */
+@media (min-width: 900px) { .split--story { grid-template-columns: 1fr 1fr; align-items: center; } }
+.collage { position: relative; padding: 0 12% 14% 0; max-width: 560px; }
+.collage__main { border-radius: 24px; aspect-ratio: 64 / 78; box-shadow: 0 40px 80px -36px rgb(110 50 25 / .55); }
+.collage__small {
+  position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%;
+  border: 6px solid var(--bg); box-shadow: 0 30px 60px -24px rgb(110 50 25 / .55);
+}
+.collage__badge {
+  position: absolute; left: -4%; top: 10%; padding: .55rem 1rem; border-radius: 999px;
+  background: var(--card); box-shadow: 0 14px 30px -14px rgb(110 50 25 / .45);
+  font-family: var(--serif); font-style: italic; font-size: .98rem; color: var(--saffron-hi);
+}
+@media (max-width: 600px) { .collage__badge { left: 4%; } }
+
+/* Fire band */
+.fire-band { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(440px, 80vh, 760px); color: #fff; }
+.fire-band__media { position: absolute; z-index: -2; inset: -14% 0; }
+.fire-band::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgb(20 8 4 / .1) 10%, rgb(20 8 4 / .78) 100%); }
+.fire-band__inner { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.fire-band .kicker { color: #ffd9c9; }
+.fire-band h2 { color: #fff; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 1.02; max-width: 14ch; text-shadow: 0 2px 30px rgb(0 0 0 / .35); }
+.fire-band h2 em { color: #ffd9c9; }
+.fire-band p:not(.kicker) { margin: 1rem 0 1.75rem; max-width: 30rem; color: rgb(255 255 255 / .9); font-size: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) { [data-parallax] { translate: none !important; } }
+.split--story h2 { margin-bottom: 1.25rem; }

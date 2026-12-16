@@ -30,6 +30,12 @@ const ph = (key, w, h = w) => {
 };
 const imgTag = (key, w, h, cls, extra = '') =>
   `<img${cls ? ` class="${cls}"` : ''} src="${esc(ph(key, w, h))}" srcset="${esc(ph(key, w * 2, h * 2))} 2x" width="${w}" height="${h}" alt="${esc(photos[key].alt || '')}"${extra}>`;
+// Wide photo for full-width bands: the browser picks the size that fits the screen
+const wideTag = (key) => {
+  const p = photos[key]; if (!p) throw new Error('No photo for: ' + key);
+  const u = (w) => `${p.raw}&w=${w}&auto=format&fit=max&q=65`;
+  return `<img src="${esc(u(1280))}" srcset="${[640, 960, 1280, 1800, 2400].map((w) => esc(u(w)) + ' ' + w + 'w').join(', ')}" sizes="100vw" width="1600" height="1000" alt="${esc(p.alt || '')}" loading="lazy" decoding="async">`;
+};
 const ksh = (n) => 'KSh ' + n.toLocaleString('en-US');
 const tagClass = { Veg: ' tag--veg', Popular: ' tag--hot', New: ' tag--new' };
 const ids = new Set();
@@ -61,6 +67,7 @@ const deliveryOptions = menu.delivery.areas.map((a) =>
 
 const html = (await readFile(path.join(SITE, 'index.html'), 'utf8'))
   .replace(/\{\{photo:([a-z0-9-]+):(\d+)x(\d+):?([a-z0-9_ -]*)\}\}/g, (_, k, w, h, cls) => imgTag(k, +w, +h, cls.trim(), k === 'hero' ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'))
+  .replace(/\{\{photo_wide:([a-z0-9-]+)\}\}/g, (_, k) => wideTag(k))
   .replace('{{photo_credits}}', credits)
   .replace('{{menu_tabs}}', menuTabs).replace('{{menu_panels}}', menuPanels).replace('{{delivery_options}}', deliveryOptions)
   .replaceAll('{{v}}', v).replaceAll('{{url}}', URL);
