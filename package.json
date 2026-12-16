@@ -1,0 +1,19 @@
+{
+  "name": "adams-restaurant",
+  "version": "1.0.0",
+  "description": "Adams Restaurant concept website by Pixel Protocol",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "images": "node scripts/og.cjs"
+  },
+  "devDependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.174.0"
+  },
+  "private": true,
+  "type": "module"
+}
