@@ -114,7 +114,7 @@
         var it = catalog[id], q = basket[id];
         var li = document.createElement('li');
         li.className = 'line';
-        li.innerHTML = '<img src="/img/food/' + it.img + '.webp" width="160" height="160" alt="">' +
+        li.innerHTML = '<img src="' + it.img + '" width="96" height="96" alt="">' +
           '<div class="line__info"><p class="line__name"></p><p class="line__each">' + ksh(it.price) + ' each</p></div>' +
           '<div class="stepper"><button type="button" data-dec="' + id + '"><span aria-hidden="true">−</span><span class="sr">Remove one</span></button>' +
           '<output aria-live="polite">' + q + '</output>' +

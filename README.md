@@ -6,13 +6,14 @@ Adams Restaurant (Parklands, Nairobi) is not a real business. The online orderin
 Live: https://adams-restaurant.abdulrahmanalisalat.workers.dev
 
 ## Edit
-- **Menu, prices, pictures, delivery areas and fees:** `data/menu.json`
+- **Menu, prices, delivery areas and fees:** `data/menu.json`
+- **Photos:** `data/photos.json` (one Unsplash photo per menu item, same id)
 - **Text and sections:** `site/index.html`
 - **Design:** `site/css/styles.css`
 - **Basket, checkout, tabs, "Open now":** `site/js/main.js`
 
-Food pictures are Microsoft Fluent Emoji (MIT licence, see `site/img/food/LICENSE.txt`).
-To use another one, add it to the list in `scripts/food-images.cjs` and run `npm run food`.
+Food photos come from Unsplash (free to use, unsplash.com/license). As Unsplash's API rules require,
+they load from Unsplash's own servers (images.unsplash.com) and every photographer is credited in the footer.
 
 ## Commands
 - `npm install`: first time only

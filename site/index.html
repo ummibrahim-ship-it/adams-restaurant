@@ -93,18 +93,18 @@
     <div class="hero__art reveal" aria-hidden="true">
       <div class="plate">
         <div class="plate__ring"></div>
-        <img class="plate__food" src="/img/food/nyama-choma-lg.webp" width="256" height="256" alt="">
+        {{photo:hero:520x520:plate__food}}
         <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
       </div>
       <div class="special">
         <p class="special__label">Tonight's special</p>
-        <p class="special__name">Nyama Choma Platter</p>
-        <p class="special__price">KSh 2,200 · serves 2</p>
+        <p class="special__name">Half Grilled Chicken</p>
+        <p class="special__price">KSh 1,100 · with masala fries</p>
       </div>
-      <img class="float-food f1" src="/img/food/burger-lg.webp" width="256" height="256" alt="">
-      <img class="float-food f2" src="/img/food/pizza-lg.webp" width="256" height="256" alt="">
-      <img class="float-food f3" src="/img/food/passion-lg.webp" width="256" height="256" alt="">
-      <img class="float-food f4" src="/img/food/shawarma-lg.webp" width="256" height="256" alt="">
+      {{photo:classic-burger:140x140:float-food f1}}
+      {{photo:margherita:140x140:float-food f2}}
+      {{photo:passion-juice:140x140:float-food f3}}
+      {{photo:chicken-shawarma:140x140:float-food f4}}
     </div>
   </div>
 </section>
@@ -137,19 +137,19 @@
     </div>
     <div class="dishes">
       <article class="dish reveal">
-        <img class="dish__img" src="/img/food/nyama-choma.webp" width="160" height="160" alt="" loading="lazy">
+        {{photo:nyama-platter:400x300:dish__img}}
         <h3>Nyama Choma Platter</h3>
         <p>Charcoal-roasted goat, kachumbari, ugali and pili pili. Built for sharing.</p>
         <div class="dish__foot"><p class="price">KSh 2,200</p><button class="add" type="button" data-add="nyama-platter">Add<span class="sr"> Nyama Choma Platter to order</span></button></div>
       </article>
       <article class="dish reveal" style="--d:.08s">
-        <img class="dish__img" src="/img/food/shawarma.webp" width="160" height="160" alt="" loading="lazy">
+        {{photo:chicken-shawarma:400x300:dish__img}}
         <h3>Chicken Shawarma</h3>
         <p>Our best-seller: garlic sauce, pickles and fries rolled in warm pita.</p>
         <div class="dish__foot"><p class="price">KSh 550</p><button class="add" type="button" data-add="chicken-shawarma">Add<span class="sr"> Chicken Shawarma to order</span></button></div>
       </article>
       <article class="dish reveal" style="--d:.16s">
-        <img class="dish__img" src="/img/food/curry.webp" width="160" height="160" alt="" loading="lazy">
+        {{photo:fish-curry:400x300:dish__img}}
         <h3>Coastal Fish Curry</h3>
         <p>Tilapia simmered in coconut, tamarind and turmeric, with pilau rice.</p>
         <div class="dish__foot"><p class="price">KSh 1,400</p><button class="add" type="button" data-add="fish-curry">Add<span class="sr"> Coastal Fish Curry to order</span></button></div>
@@ -190,7 +190,7 @@
       <div class="basket">
         <div class="basket__head"><h3>Basket</h3><button class="link-btn" type="button" data-clear hidden>Clear</button></div>
         <div class="basket__empty" data-empty>
-          <img src="/img/food/burger.webp" width="160" height="160" alt="" loading="lazy">
+          {{photo:classic-burger:96x96:}}
           <p><strong>Your basket is empty.</strong><br>Add something tasty from the menu.</p>
           <a class="btn btn--sm btn--ghost" href="#menu">Browse the menu</a>
         </div>
@@ -319,7 +319,7 @@
       <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true">A</span><span class="logo__text">Adams<small>Restaurant · Parklands</small></span></a>
       <p class="muted">Kenyan grill &amp; kitchen in Parklands, Nairobi.</p>
     </div>
-    <p class="credit">Concept website designed &amp; built by <a href="https://pixel-protocol.abdulrahmanalisalat.workers.dev" target="_blank" rel="noopener">Pixel Protocol</a>.<br>Adams Restaurant is not a real business.<br><span class="credit__small">Food illustrations: Microsoft Fluent Emoji (MIT licence).</span></p>
+    <p class="credit">Concept website designed &amp; built by <a href="https://pixel-protocol.abdulrahmanalisalat.workers.dev" target="_blank" rel="noopener">Pixel Protocol</a>.<br>Adams Restaurant is not a real business.<br><span class="credit__small">Photos by {{photo_credits}} on <a href="https://unsplash.com/?utm_source=pixel_protocol_photos&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>.</span></p>
   </div>
 </footer>
 
